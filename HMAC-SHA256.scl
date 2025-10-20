@@ -102,7 +102,7 @@ BEGIN
 	    
 	    // copy Message in Message.bytes and save the number of Bytes Message.len
 	    IF #inputmode = 1 THEN
-	        MOVE_BLK(IN := #keyBytes[0], COUNT := INT_TO_UINT(MIN(IN1 := #keyBytesLen, IN2 := 254)), OUT => #Key.bytes[0]);
+	        MOVE_BLK(IN := #messageBytes[0], COUNT := INT_TO_UINT(MIN(IN1 := #messageBytesLen, IN2 := 254)), OUT => #Message.bytes[0]);
 	        #Message.len := MIN(IN1:=#messageBytesLen, IN2:=254);
 	    ELSIF #inputmode = 2 THEN
 	        Strg_TO_Chars(Strg := #messageString, pChars := 0, Cnt => #tempUInt, Chars := #Message.bytes);
