@@ -7,7 +7,7 @@ NAME : '1'
 VERSION : 0.1
 //Sha1 is an cryptographic algorithm that takes a string of any length and reduces it to a unique fixed length string.
    VAR_INPUT 
-      inputmode : Int;   // 1 = Bytes, 2 = String, 
+      inputmode : Int;   // 1 = Bytes, 2 = String,
       outputmode : Int;   // 1 = digest,  2 = hexdigest , 3 = both
       messageBytes : Array[0..253] of Byte;   // message to be hashed as Bytes
       messageBytesLen : Int;   // number of used Bytes in messageBytes
@@ -291,7 +291,7 @@ BEGIN
 	    FILL_BLK(IN := 0, COUNT := 640, OUT => #SxDataBytes[0]);
 	    // save the number of Bytes filled in data in #TxLenData
 	    IF #inputmode = 1 THEN
-	        MOVE_BLK(IN:=#messageBytes[0], COUNT:=MIN(IN1:=#messageBytesLen, IN2:=254), OUT=>#SxDataBytes[0]);
+	 MOVE_BLK(IN:=#messageBytes[0], COUNT:=INT_TO_UINT(MIN(IN1:=#messageBytesLen, IN2:=254)), OUT=>#SxDataBytes[0]);
 	        #TxLenData := INT_TO_UINT(MIN(IN1:=#messageBytesLen, IN2:=254));
 	    ELSIF #inputmode = 2 THEN
 	        Strg_TO_Chars(Strg := #messageString, pChars := 0, Cnt => #TxLenData, Chars := #SxDataBytes);
@@ -563,5 +563,4 @@ BEGIN
 	    END_IF;
 	END_REGION
 END_FUNCTION
-
 

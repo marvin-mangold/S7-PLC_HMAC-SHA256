@@ -2,7 +2,7 @@
 { S7_Optimized_Access := 'TRUE' }
 VERSION : 0.1
    VAR_INPUT 
-      inputmode : Int;   // 1 = Bytes, 2 = String, 
+      inputmode : Int;   // 1 = Bytes, 2 = String,
       outputmode : Int;   // 1 = digest,  2 = hexdigest , 3 = both
       messageBytes : Array[0..253] of Byte;   // Message as Bytes
       messageBytesLen : Int;   // number of used Bytes in messageBytes
@@ -93,7 +93,7 @@ BEGIN
 	REGION Convert and copy Inputs
 	    // copy Key in Key.bytes and save the number of Bytes Key.len
 	    IF #inputmode = 1 THEN
-	        MOVE_BLK(IN:=#keyBytes[0], COUNT:=MIN(IN1:=#keyBytesLen, IN2:=254), OUT=>#Key.bytes[0]);
+	        MOVE_BLK(IN := #keyBytes[0], COUNT := INT_TO_UINT(MIN(IN1 := #keyBytesLen, IN2 := 254)), OUT => #Key.bytes[0]);
 	        #Key.len := MIN(IN1:=#keyBytesLen, IN2:=254);
 	    ELSIF #inputmode = 2 THEN
 	        Strg_TO_Chars(Strg := #keyString, pChars := 0, Cnt => #tempUInt, Chars := #Key.bytes);
@@ -102,7 +102,7 @@ BEGIN
 	    
 	    // copy Message in Message.bytes and save the number of Bytes Message.len
 	    IF #inputmode = 1 THEN
-	        MOVE_BLK(IN:=#messageBytes[0], COUNT:=MIN(IN1:=#messageBytesLen, IN2:=254), OUT=>#Message.bytes[0]);
+	        MOVE_BLK(IN := #keyBytes[0], COUNT := INT_TO_UINT(MIN(IN1 := #keyBytesLen, IN2 := 254)), OUT => #Key.bytes[0]);
 	        #Message.len := MIN(IN1:=#messageBytesLen, IN2:=254);
 	    ELSIF #inputmode = 2 THEN
 	        Strg_TO_Chars(Strg := #messageString, pChars := 0, Cnt => #tempUInt, Chars := #Message.bytes);
@@ -122,8 +122,8 @@ BEGIN
 	        // if K > 64 Bytes Then first do SHA256(Key)
 	        IF #Key.len <= 64 THEN
 	            // copy
-	            MOVE_BLK(IN:=#Key.bytes[0], COUNT:=#Key.len, OUT=>#K[0]);
-	            FILL_BLK(IN:=B#00, COUNT:=64 - #Key.len, OUT=>#K[#Key.len]);
+	            MOVE_BLK(IN := #Key.bytes[0], COUNT := INT_TO_UINT(#Key.len), OUT => #K[0]);
+	            FILL_BLK(IN := B#00, COUNT := INT_TO_UINT(64 - #Key.len), OUT => #K[#Key.len]);
 	        ELSIF #Key.len > 64 THEN
 	            // SHA256(Key)
 	            "SHA256"(inputmode:=1, outputmode:=1, messageBytes:=#Key.bytes, messageBytesLen:=#Key.len, messageString:=#tempString, digest=>#Sha256, hexdigest=>#tempString);
@@ -143,7 +143,7 @@ BEGIN
 	
 	    REGION Compute right part of function
 	        // SHA256( ( K XOR ipad ) <concat> M )
-	        MOVE_BLK(IN:=#Message.bytes[0], COUNT:=#Message.len, OUT=>#rightBytes[64]);
+	        MOVE_BLK(IN := #Message.bytes[0], COUNT := INT_TO_UINT(#Message.len), OUT => #rightBytes[64]);
 	        // SHA256
 	        "SHA256"(inputmode:=1, outputmode:=1, messageBytes:=#rightBytes, messageBytesLen:=(64 + #Message.len) , messageString:=#tempString, digest=>#Sha256, hexdigest=>#tempString);
 	    END_REGION
